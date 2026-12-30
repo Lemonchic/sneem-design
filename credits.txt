@@ -4,7 +4,7 @@ https://lemonchic.github.io/sneem-design/
 Design concept by Lemonchic. The club publishes current information at
 https://sneemwalkingclub.ie/walks/
 
-The animated panoramas use the 3D performances and print stock from Five Sundays with a separate lens for each screen shape. The announcements and posters are examples. The January study identifies the meeting time as unconfirmed. The sample weather is illustrative. The poster maker uses the same hill scenes and four kit illustrations. The five pub comparisons use the registered icon and street views from the films.
+The animated panoramas use the 3D performances and print stock from Five Sundays with a separate lens for each screen shape. The announcements and posters are examples. The January study identifies the meeting time as unconfirmed. The sample weather is illustrative. The poster maker uses the same hill scenes and four kit illustrations. The current film edition is silent. The five pub comparisons use the registered icon and street views from the films.
 
 The eight photographs appear with the owner's permission. Please ask the photographers before reuse. Existing copyright and licences continue to apply. Map data and adaptations are credited below.
 
@@ -103,7 +103,6 @@ https://pixabay.com/videos/hiker-climbing-cliff-rock-73228/
 https://pixabay.com/service/license-summary/
 https://github.com/open-mmlab/mmpose/tree/main/projects/rtmpose
 
-Updraught is an original club score. It uses a Sound instrumental and separate original field sounds, walking poles and paper. The short film uses a twelve-second edit. No third-party music is included.
 
 Sneem Tide, Dial and the walking pair were developed for these studies. Manrope is included with its SIL Open Font License in art/manrope-OFL.txt.
 

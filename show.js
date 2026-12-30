@@ -4,6 +4,10 @@
   const $ = (s,p=document) => p.querySelector(s);
   const all = (s,p=document) => [...p.querySelectorAll(s)];
   const root = document.documentElement.dataset.root;
+  const asset = path => {
+    const tag=window.Sneem.versions?.[path];
+    return root+path+(tag?'?v='+tag:'');
+  };
   const pad = x => String(x).padStart(2,'0');
   const stamp = t => Math.floor(t/60)+':'+pad(Math.floor(t%60));
   const cycle = (i,n) => ((i%n)+n)%n;
@@ -69,7 +73,7 @@
     copy(url.href);
   }
   const screen=$('#cinema');
-  window.Club={$,all,pad,stamp,cycle,pressed,root,reduced,toggle,notice,copy,save,changeHash,returnTo,copyLink};
+  window.Club={$,all,pad,stamp,cycle,pressed,root,asset,reduced,toggle,notice,copy,save,changeHash,returnTo,copyLink};
   if(!screen)return;
   const films=window.Sneem.films;
   const sequence=Object.keys(films);
@@ -106,6 +110,7 @@
     const opening=!screen.open&&start;
     if(!screen.open){
       previousHash=location.hash.startsWith('#film-')?'':location.hash;
+      screen.returnValue='';
       screen.showModal();
       document.dispatchEvent(new Event('cinema:open'));
     }
@@ -119,9 +124,9 @@
     $('#film-name').textContent=item.name;
     summary.textContent=item.note;
     $('.transcript p').textContent=item.detail;
-    $('.transcript ol').replaceChildren(...item.cues.map((label,i)=>{
+    $('.transcript ol').replaceChildren(...item.cues.map(label=>{
       const line=document.createElement('li');
-      line.textContent=(i?'':item.sound+' ')+label;
+      line.textContent=label;
       return line;
     }));
     stepper.replaceChildren(...item.chapters.map(([label,at])=>{
@@ -131,15 +136,15 @@
       b.addEventListener('click',()=>startAt(at));
       return b;
     }));
-    saveFilm.href=root+'films/'+key+'.mp4';
+    saveFilm.href=asset('films/'+key+'.mp4');
     saveFilm.download='Sneem-'+item.name.replaceAll(' ','-')+'.mp4';
     maker.href=root+'studio/index.html?walk='+(key==='horizons'?'beara':key);
-    video.poster=root+'films/'+key+'.jpg';
+    video.poster=asset('films/'+key+'.jpg');
     video.replaceChildren();
     if(location.protocol!=='file:'){
       const track=document.createElement('track');
       track.kind='captions';track.label='English';track.srclang='en';
-      track.src=root+'films/'+key+'.vtt';
+      track.src=asset('films/'+key+'.vtt');
       video.append(track);
     }
     video.src=saveFilm.href;
@@ -162,10 +167,12 @@
     exhibit(sequence[cycle(sequence.indexOf(key)+n,sequence.length)]);
   }
   screen.addEventListener('close',()=>{
+    // A rapid Forward can reopen the film before the older close event runs.
+    if(screen.open)return;
     session++;
     video.pause();video.onloadedmetadata=null;video.onerror=null;
     video.removeAttribute('src');video.removeAttribute('poster');video.replaceChildren();video.load();
-    if(location.hash.startsWith('#film-'))returnTo(previousHash);
+    if(screen.returnValue!=='navigation'&&location.hash.startsWith('#film-'))returnTo(previousHash);
     document.dispatchEvent(new Event('cinema:close'));
   });
   screen.addEventListener('keydown',e=>{
@@ -188,7 +195,7 @@
   function readHash(){
     const match=/^#film-([a-z]+)(?:-(\d+(?:\.\d+)?))?$/.exec(location.hash);
     if(match)exhibit(match[1],Number(match[2]||0),false);
-    else if(screen.open)screen.close();
+    else if(screen.open)screen.close('navigation');
   }
   document.addEventListener('visibilitychange',()=>{if(document.hidden)video.pause()});
   window.addEventListener('hashchange',readHash);

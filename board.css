@@ -62,7 +62,8 @@ body.free{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow
 .free .library-head .brand{width:clamp(134px,10.75vw,203px)}
 .free .bar{margin-bottom:clamp(12px,1.27vw,24px)}
 .free main{min-height:0;flex:1;display:flex;flex-direction:column}
-.free .foot,.free .board-title{display:none}
+.free .foot,.free .board-title .downloads{display:none}
+.free .board-title{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .free .frame{
  min-height:0;flex:1;width:100%;margin:0;position:relative;overflow:clip;touch-action:none;cursor:grab;
  user-select:none;background:radial-gradient(circle,#254e4135 .8px,transparent 1.15px) center top / 21px 21px #eae6d9

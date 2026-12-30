@@ -1,8 +1,8 @@
 /* The collection remains a normal scrollable document. Only the visible
-   skyline and explicitly started sound or film should be running. */
+   skyline and explicitly started film should be running. */
 (() => {
   'use strict';
-  const { $,all,pad,stamp,cycle,pressed,reduced,toggle,notice }=window.Club;
+  const { $,all,pad,asset,cycle,pressed,reduced,toggle }=window.Club;
   const { walks,hills,albums }=window.Sneem;
   const saveData=!!navigator.connection?.saveData;
   function landscape(){
@@ -24,8 +24,8 @@
       toggle(btn,running,'the landscapes');
     }
     function still(){
-      $('source',picture).srcset='hills/'+hills[index]+'-wide.webp';
-      $('img',picture).src='hills/'+hills[index]+'-narrow.webp';
+      $('source',picture).srcset=asset('hills/'+hills[index]+'-wide.webp');
+      $('img',picture).src=asset('hills/'+hills[index]+'-narrow.webp');
       picture.classList.remove('painted');
       for(const v of slots){v.className='';v.pause()}
       active=null;
@@ -36,7 +36,7 @@
       v.dataset.take=base;
       v.muted=true;
       v.preload='auto';
-      v.src=base+'.mp4';
+      v.src=asset(base+'.mp4');
       v.load();
     }
     function launch(i,play=true){
@@ -105,44 +105,27 @@
     window.addEventListener('pageshow',sync);
     stampLocation();
   }
-  function score(){
-    const audio=$('.sound audio'), canvas=$('.wave canvas'), ctx=canvas.getContext('2d');
-    const btn=$('#play-sound'),bar=$('#audio-time'),wave=window.SneemWave;
-    if(!ctx||!wave?.length)return;
-    const n=wave.length;
-    let pending=0;
-    function draw(t){
-      const width=canvas.width,height=canvas.height;
-      ctx.clearRect(0,0,width,height);
-      const strand=canvas.clientWidth<420?3:canvas.clientWidth<690?2:1;
-      const pitch=width*strand/n;
-      for(let i=0;i<n;i+=strand){
-        ctx.fillStyle=i/n<=t/30?'#812343':'#426462';
-        const amplitude=Math.max(...wave.slice(i,i+strand))*height/100;
-        ctx.fillRect(i*width/n,(height-amplitude)/2,.59*pitch,amplitude);
-      }
-      $('.timecode output').textContent=stamp(t);
-      bar.setAttribute('aria-valuetext',stamp(t)+' of 0:30');
+  function browse(){
+    const row=$('#invitations'),tiles=all('.movie',row);
+    const div=$('.browse'),[before,after]=all('[data-browse]',div);
+    function size(){
+      const last=row.scrollWidth-row.clientWidth;
+      div.hidden=last<2;
+      before.disabled=row.scrollLeft<2;
+      after.disabled=row.scrollLeft>=last-2;
     }
-    function update(){
-      bar.value=audio.currentTime;
-      draw(audio.currentTime);
-      toggle(btn,!audio.paused,'Updraught');
+    function turn(forward){
+      const offset=row.scrollLeft,limit=row.scrollWidth-row.clientWidth;
+      const stops=tiles.map(t=>Math.min(limit,t.offsetLeft-tiles[0].offsetLeft));
+      const target=forward?stops.find(x=>x>offset+2):stops.reverse().find(x=>x<offset-2);
+      if(target!=null)row.scrollTo({left:target,behavior:reduced.matches?'auto':'smooth'});
     }
-    bar.addEventListener('input',()=>{
-      const point=+bar.value;
-      draw(point);
-      if(audio.readyState>=1)audio.currentTime=point;
-      else{pending=point;audio.preload='metadata'}
-    });
-    audio.addEventListener('loadedmetadata',()=>{if(pending){audio.currentTime=pending;pending=0}});
-    btn.onclick=()=>{if(audio.paused)audio.play().catch(()=>{notice('Try playing the audio directly.');audio.controls=true});else audio.pause()};
-    ['timeupdate','play','pause','ended'].forEach(k=>audio.addEventListener(k,update));
-    document.addEventListener('cinema:open',()=>audio.pause());
-    document.addEventListener('visibilitychange',()=>{if(document.hidden)audio.pause()});
-    if(window.ResizeObserver)new ResizeObserver(()=>draw(+bar.value)).observe(canvas);
-    audio.controls=false;
-    update();
+    before.onclick=()=>turn(false);
+    after.onclick=()=>turn(true);
+    row.addEventListener('scroll',size,{passive:true});
+    window.addEventListener('resize',size);
+    if(window.ResizeObserver)new ResizeObserver(size).observe(row);
+    size();
   }
   function signs(){
     const slider=$('#amount'),display=$('.exposure'),angles=all('[data-street]');
@@ -159,7 +142,7 @@
       icon.src='signs/'+slug+'-icon.webp';
       pub.src='signs/'+slug+'-street.webp';
       pub.alt='Dan Murphy’s Bar and the side terrace in the '+info.name+' print.';
-      link.href='films/'+slug+'.mp4#t='+time.toFixed(2);
+      link.href=asset('films/'+slug+'.mp4')+'#t='+time.toFixed(2);
       link.dataset.film=slug;
       link.dataset.at=time.toFixed(2);
       register();
@@ -238,5 +221,5 @@
       drag=null;
     },{passive:true});
   }
-  landscape();score();signs();identity();after();
+  landscape();browse();signs();identity();after();
 })();

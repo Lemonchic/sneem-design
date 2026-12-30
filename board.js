@@ -2,7 +2,7 @@
    keeps the same links, text and browser focus order. All changes are local. */
 (() => {
   'use strict';
-  const { $,all,pad,cycle,pressed,changeHash,returnTo,copy,copyLink,exhibit }=window.Club;
+  const { $,all,pad,cycle,pressed,changeHash,returnTo,asset,copy,copyLink,exhibit }=window.Club;
   const { cards,albums,gear,walks }=window.Sneem;
   const groups=all('[data-set]'),modes=all('[data-mode]');
   const frame=$('.frame'),works=$('#works'),query=$('#query'),scroll=$('.navigator');
@@ -213,7 +213,7 @@
     $('[data-first]',choices)?.click();
   }
   function showArt(src,label,alt){
-    image.src=dl.href=src;
+    image.src=dl.href=asset(src.replace(/^\.\.\//,''));
     image.alt=alt;dl.download='Sneem-'+src.split('/').pop();
     $('span',dl).textContent=label;
   }
@@ -288,13 +288,13 @@
     if(!related.hidden){
       $('span',related).textContent=kind==='poster'?'Watch film':'Watch the reveal';
       const when=kind==='poster'?0:row.chapters.at(-1)[1]-.65;
-      related.href='../films/'+key+'.mp4#t='+when.toFixed(2);
+      related.href=asset('films/'+key+'.mp4')+'#t='+when.toFixed(2);
       related.onclick=e=>{
         if(e.ctrlKey||e.metaKey)return;
         e.preventDefault();dialog.close();changeHash('');exhibit(key,when);
       };
     }
-    if(!dialog.open)dialog.showModal();
+    if(!dialog.open){dialog.returnValue='';dialog.showModal()}
     dialog.scrollTop=0;
   }
   $('#copy-post').onclick=()=>copy(shared);
@@ -309,7 +309,9 @@
     }
   });
   dialog.addEventListener('close',()=>{
-    if(location.hash.split('/')[0]==='#'+current)returnTo();
+    // Back and Forward can land together in a single animation frame.
+    if(dialog.open)return;
+    if(dialog.returnValue!=='navigation'&&location.hash.split('/')[0]==='#'+current)returnTo();
     image.removeAttribute('src');$('#post-photo').removeAttribute('src');
   });
   dialog.addEventListener('click',e=>{if(e.target===dialog||e.target.classList.contains('art-panel'))dialog.close()});
@@ -321,9 +323,9 @@
   });
   function route(){
     const [id,pick]=location.hash.slice(1).split('/');
-    if(id.startsWith('film-')){if(dialog.open)dialog.close();return}
+    if(id.startsWith('film-')){if(dialog.open)dialog.close('navigation');return}
     if(Object.hasOwn(records,id))open(id,pick,true);
-    else if(dialog.open)dialog.close();
+    else if(dialog.open)dialog.close('navigation');
   }
   window.addEventListener('hashchange',route);
   route();
