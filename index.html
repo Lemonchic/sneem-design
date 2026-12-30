@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en-IE" data-root="">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Horizon · A design collection for Sneem Walking Club</title>
+  <meta name="description" content="A visual identity for Sneem Walking Club in County Kerry. Watch five Sunday films, turn a relief map and make a walk poster in the club’s lettering.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f5f0e5">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Horizon · A design collection for Sneem Walking Club">
+  <meta property="og:description" content="Five walks in Kerry, from the first light on Knockatee to a January snow line. Films, lettering, posters and an interactive relief map.">
+  <meta property="og:url" content="https://lemonchic.github.io/sneem-design/">
+  <meta property="og:image" content="https://lemonchic.github.io/sneem-design/art/horizon.jpg">
+  <meta property="og:image:alt" content="One walker gives another a hand above a rock ledge in pink morning light.">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://lemonchic.github.io/sneem-design/">
+  <link rel="icon" href="marks/walkers-tab.svg" type="image/svg+xml">
+  <link rel="preload" href="art/Tide.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="art/Manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="show.css">
+  <link rel="preload" href="hills/beara-wide.webp" as="image" media="(min-aspect-ratio: 9/10)">
+  <link rel="preload" href="hills/beara-narrow.webp" as="image" media="(max-aspect-ratio: 899/1000)">
+  <link rel="stylesheet" href="map.css">
+  <script defer src="collection.js"></script>
+  <script defer src="show.js"></script>
+  <script defer src="art/wave.js"></script>
+  <script defer src="home.js"></script>
+  <script defer src="map.js"></script>
+</head>
+<body class="home" id="top">
+  <a class="skip" href="#main">Skip to content</a>
+<header id="opening" class="opening">
+  <div class="panorama" aria-hidden="true">
+    <picture><source media="(min-aspect-ratio: 9/10)" srcset="hills/beara-wide.webp"><img src="hills/beara-narrow.webp" fetchpriority="high" alt=""></picture>
+    <video muted playsinline disablepictureinpicture preload="none"></video>
+    <video muted playsinline disablepictureinpicture preload="none"></video>
+  </div>
+  <nav class="opening-nav" aria-label="Showcase">
+    <a class="brand" href="#opening" aria-label="Sneem Walking Club"><img class="sign" width="600" height="160" src="marks/walkers-day.svg" alt="Sneem Walking Club"></a>
+    <a class="watch" aria-label="Watch film" data-film="horizons" href="films/horizons.mp4"><span class="disc" aria-hidden="true"><svg class="glyph play" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path stroke="none" fill="currentColor" d="M7.1 3.8 21 12 7.1 20.2Z"/>
+</svg></span><span>Watch film</span></a>
+    <a class="inline board-link" href="board/index.html">Club board <svg class="arrow slant" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13.5 4.8 21 12l-7.5 7.2"/></svg></a>
+  </nav>
+  <div class="opening-title">
+    <p>A design for Sneem Walking Club</p>
+    <h1>Horizon</h1>
+  </div>
+  <div class="opening-base">
+    <div class="location">
+      <button class="round toggle" id="run-hill" aria-label="Pause the landscapes" data-playing="true" hidden><svg class="glyph play" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path stroke="none" fill="currentColor" d="M7.1 3.8 21 12 7.1 20.2Z"/>
+</svg><svg class="glyph pause" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path stroke-width="3.1" d="M8.2 5v14m7.6-14v14"/>
+</svg></button>
+      <div><span class="place">Knockatee</span><span class="conditions">First light</span></div>
+    </div>
+    <div class="hero-links">
+      <a href="#films" class="button cream">Club design <svg class="arrow down" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13.5 4.8 21 12l-7.5 7.2"/></svg></a>
+      <a href="#map" class="inline"><svg class="glyph map" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path d="m2 6 6-3 8 3 6-3v15l-6 3-8-3-6 3zM8 3v15m8-12v15"/>
+</svg> 3D map</a>
+    </div>
+    <div class="weather" role="group" aria-label="Change the landscape" hidden>
+      <button class="round" data-direction="-1" aria-label="Previous landscape"><svg class="arrow left" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13.5 4.8 21 12l-7.5 7.2"/></svg></button>
+      <span class="count"><b>01</b> / 04</span>
+      <button class="round" data-direction="1" aria-label="Next landscape"><svg class="arrow right" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13.5 4.8 21 12l-7.5 7.2"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <section class="section films" id="films" aria-labelledby="film-head">
+    <div class="wrap wide">
+      <div class="intro">
+        <div><p class="kicker">Walk announcements</p>
+          <h2 id="film-head">Five <em>Sundays.</em></h2>
+        </div>
+        <p>Each invitation starts with people on the skyline. In thirty seconds the ground opens into a map and the meeting place comes into view.</p>
+      </div>
+      <div class="poster-row">
+<a class="movie" data-film="beara" href="films/beara.mp4" aria-label="Play Knockatee, 30 seconds">
+  <span class="cover">
+    <img src="films/beara.jpg" width="648" height="1152" alt="One climber leans down to help another over a rock step in the pink light. A third walker follows." loading="lazy">
+    <span class="elapsed"><svg class="glyph play" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path stroke="none" fill="currentColor" d="M7.1 3.8 21 12 7.1 20.2Z"/>
+</svg> 0:30</span>
+  </span>
+  <span class="label"><strong>Knockatee</strong><span>29 Nov</span></span>
+</a><a class="movie" data-film="atlantic" href="films/atlantic.mp4" aria-label="Play Bolus Head, 30 seconds">
+  <span class="cover">
+    <img src="films/atlantic.jpg" width="648" height="1152" alt="Two walkers descend a green slope in the rain. Two gulls fly past in front of a dark headland." loading="lazy">
+    <span class="elapsed"><svg class="glyph play" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path stroke="none" fill="currentColor" d="M7.1 3.8 21 12 7.1 20.2Z"/>
+</svg> 0:30</span>
+  </span>
+  <span class="label"><strong>Bolus Head</strong><span>22 Nov</span></span>
+</a><a class="movie" data-film="river" href="films/river.mp4" aria-label="Play Blackwater Bridge, 30 seconds">
+  <span class="cover">
+    <img src="films/river.jpg" width="648" height="1152" alt="Six walkers in winter coats cross a double arch of dark stone over glinting green water." loading="lazy">
+    <span class="elapsed"><svg class="glyph play" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path stroke="none" fill="currentColor" d="M7.1 3.8 21 12 7.1 20.2Z"/>
+</svg> 0:30</span>
+  </span>
+  <span class="label"><strong>Blackwater Bridge</strong><span>13 Dec</span></span>
+</a><a class="movie" data-film="oak" href="films/oak.mp4" aria-label="Play Lord Brandon’s Cottage, 30 seconds">
+  <span class="cover">
+    <img src="films/oak.jpg" width="648" height="1152" alt="Two people in dark coats walk above a bank of roots and ferns. The church steeple fades into mist." loading="lazy">
+    <span class="elapsed"><svg class="glyph play" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path stroke="none" fill="currentColor" d="M7.1 3.8 21 12 7.1 20.2Z"/>
+</svg> 0:30</span>
+  </span>
+  <span class="label"><strong>Lord Brandon’s Cottage</strong><span>8 Nov</span></span>
+</a><a class="movie" data-film="snow" href="films/snow.mp4" aria-label="Play Caherdaniel, 30 seconds">
+  <span class="cover">
+    <img src="films/snow.jpg" width="648" height="1152" alt="Four walkers cross a blue and white snowy ridge. The bay stretches into the pale sky behind them." loading="lazy">
+    <span class="elapsed"><svg class="glyph play" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path stroke="none" fill="currentColor" d="M7.1 3.8 21 12 7.1 20.2Z"/>
+</svg> 0:30</span>
+  </span>
+  <span class="label"><strong>Caherdaniel</strong><span>10 Jan</span></span>
+</a>      </div>
+      <div class="archive-line"><p>Four walks from 2026 and a winter study for January 2027.</p><a class="inline" href="https://sneemwalkingclub.ie/walks/">Current programme <svg class="arrow slant" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13.5 4.8 21 12l-7.5 7.2"/></svg></a></div>
+      <div class="sound">
+        <button class="toggle disc" data-playing="false" aria-label="Play Updraught" id="play-sound"><svg class="glyph play" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path stroke="none" fill="currentColor" d="M7.1 3.8 21 12 7.1 20.2Z"/>
+</svg><svg class="glyph pause" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path stroke-width="3.1" d="M8.2 5v14m7.6-14v14"/>
+</svg></button>
+        <div><h3>Updraught</h3><span>The sound of the walks</span></div>
+        <div class="wave"><canvas aria-hidden="true" width="1600" height="120"></canvas><input id="audio-time" type="range" min="0" max="30" step="0.05" value="0" aria-label="Soundtrack position"></div>
+        <span class="timecode"><output for="audio-time">0:00</output> / 0:30</span>
+        <audio preload="none" src="art/updraught.m4a" aria-label="Updraught, the original 30 second score" controls></audio>
+      </div>
+    </div>
+  </section>
+  <div class="map-space">
+<section class="country" id="map" aria-labelledby="map-title" tabindex="-1" data-atlas="art/valleys.js">
+  <div class="wrap field-top">
+    <h2 id="map-title">Around <em>Sneem.</em></h2>
+    <div class="trails" role="group" aria-label="Show a trail" hidden>
+      <button type="button" data-trail="0" aria-pressed="true" aria-controls="landscape note-0">Kerry Way</button>
+      <button type="button" data-trail="1" aria-pressed="false" aria-controls="landscape note-1">Lomanagh<span> Loop</span></button>
+      <button type="button" data-trail="2" aria-pressed="false" aria-controls="landscape note-2">Fermoyle<span> Loop</span></button>
+    </div>
+  </div>
+  <div class="valley-map" id="landscape">
+    <div class="model" role="img" aria-label="A relief of the hills and inlets around Sneem, County Kerry. The Kerry Way passes through the village.">
+      <canvas class="earth" aria-hidden="true"></canvas>
+      <canvas class="pen" aria-hidden="true"></canvas>
+      <div class="vapour" aria-hidden="true"></div>
+      <span class="north" aria-hidden="true"><span>N</span><svg width="26" height="29" viewBox="0 0 26 29"><path d="M13 1L4 25L13 19L22 25Z" fill="currentColor"/><path d="M13 4V18L20 22Z" fill="#faf1db"/></svg></span>
+    </div>
+    <a class="village" href="#meeting" aria-label="See how the map pin becomes Dan Murphy’s Bar" title="See the pub up close">
+      <img src="art/square.webp" alt="" width="238" height="165" loading="lazy"><b>Sneem</b><i></i>
+    </a>
+  </div>
+  <div class="wrap field-notes">
+    <div class="aspects" role="group" aria-label="Map controls" hidden>
+      <button type="button" data-turn-map="-1" aria-label="Turn the map left" title="Turn left"><svg class="arrow left" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13.5 4.8 21 12l-7.5 7.2"/></svg></button>
+      <button type="button" class="viewpoint" aria-label="View from above" title="View from above">From above</button>
+      <button type="button" data-turn-map="1" aria-label="Turn the map right" title="Turn right"><svg class="arrow right" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13.5 4.8 21 12l-7.5 7.2"/></svg></button>
+    </div>
+    <div class="trail-notes" aria-live="polite" aria-atomic="true">
+      <div class="trail-note" id="note-0">
+        <h3>Kerry Way</h3>
+        <p>This stretch passes through Sneem between Caherdaniel and Tahilla. <a href="https://www.sportireland.ie/outdoors/walking/trails/kerry-way">Trail guide <svg class="arrow slant" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13.5 4.8 21 12l-7.5 7.2"/></svg></a></p>
+      </div>
+      <div class="trail-note" id="note-1">
+        <h3>Lomanagh Loop</h3>
+        <p>10.6 km · Moderate. West of the village, over open hillside and through woods. <a href="https://www.sportireland.ie/outdoors/walking/trails/lomanagh-loop-sneem">Trail guide <svg class="arrow slant" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13.5 4.8 21 12l-7.5 7.2"/></svg></a></p>
+      </div>
+      <div class="trail-note" id="note-2">
+        <h3>Fermoyle Loop</h3>
+        <p>12.9 km · Moderate. North of the village, through farmland and open hills. <a href="https://www.sportireland.ie/outdoors/walking/trails/fermoyle-loop-sneem">Trail guide <svg class="arrow slant" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13.5 4.8 21 12l-7.5 7.2"/></svg></a></p>
+      </div>
+    </div>
+    <div class="field-key">
+      <div><span class="trail-swatch"></span>Trail <span class="road-swatch"></span>Roads</div>
+      <p>Illustration only. <a href="credits.txt">Map sources</a></p>
+    </div>
+  </div>
+</section>
+  </div>
+  <section class="meeting" id="meeting" aria-labelledby="pub-heading">
+    <div class="wrap split">
+      <div class="street">
+        <div class="exposure" style="--at:45%">
+          <img class="door-back" src="signs/river-street.webp" alt="The red gable and canvas terrace of Dan Murphy’s Bar, Sneem." width="1080" height="1920" loading="lazy">
+          <img class="door-front" src="signs/river-icon.webp" alt="" width="1080" height="1920" loading="lazy">
+          <span class="slider-rule"><span class="disc" aria-hidden="true"><svg class="glyph swap" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path d="m8 7-5 5 5 5m8-10 5 5-5 5"/>
+</svg></span></span>
+          <input type="range" min="0" max="100" step="1" value="45" id="amount" aria-label="Compare map symbol and full street print" aria-describedby="slide-help">
+        </div>
+        <div class="edge-notes"><button data-side="100">Map symbol</button><button data-side="0">Street print</button></div>
+      </div>
+      <div class="pub-copy">
+        <p class="kicker">The meeting place</p>
+        <h2 id="pub-heading">Outside <br>Dan Murphy’s.</h2>
+        <p id="slide-help">Look for the red gable and the canvas roof. Drag across the pub to see how a tiny map symbol becomes the last shot of each film.</p>
+        <div class="angles" role="group" aria-label="Choose a view of the pub">
+          <button type="button" aria-label="Blackwater Bridge view" title="Blackwater Bridge" data-street="river" aria-pressed="true"><img loading="lazy" src="signs/river-street.webp" alt="" width="80" height="80"></button>
+          <button type="button" aria-label="Knockatee view" title="Knockatee" data-street="beara" aria-pressed="false"><img loading="lazy" src="signs/beara-street.webp" alt="" width="80" height="80"></button>
+          <button type="button" aria-label="Bolus Head view" title="Bolus Head" data-street="atlantic" aria-pressed="false"><img loading="lazy" src="signs/atlantic-street.webp" alt="" width="80" height="80"></button>
+          <button type="button" aria-label="Lord Brandon’s Cottage view" title="Lord Brandon’s Cottage" data-street="oak" aria-pressed="false"><img loading="lazy" src="signs/oak-street.webp" alt="" width="80" height="80"></button>
+          <button type="button" aria-label="Caherdaniel view" title="Caherdaniel" data-street="snow" aria-pressed="false"><img loading="lazy" src="signs/snow-street.webp" alt="" width="80" height="80"></button>
+        </div>
+        <p class="street-caption">Blackwater Bridge</p>
+        <a class="inline" id="arrival" href="films/river.mp4#t=23.8" data-film="river" data-at="23.8"><span class="disc" aria-hidden="true"><svg class="glyph play" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path stroke="none" fill="currentColor" d="M7.1 3.8 21 12 7.1 20.2Z"/>
+</svg></span> Watch the reveal</a>
+      </div>
+    </div>
+  </section>
+  <section class="section identity" id="identity" aria-labelledby="identity-title">
+    <div class="wrap">
+      <div class="intro">
+        <div><p class="kicker">The club mark</p><h2 id="identity-title">In <em>company.</em></h2></div>
+        <p>Two walkers keep pace beside the name. The straps, pockets and buckles on their backs give the club a second mark.</p>
+      </div>
+      <div class="proof">
+        <div class="mark-paper" data-paper="night">
+          <img id="identity-mark" width="600" height="160" src="marks/walkers-night.svg" loading="lazy" alt="Sneem Walking Club in cream with a pair of walkers on green">
+          <div class="paper-choice" role="group" aria-label="Logo colours">
+              <button data-paper="night" aria-label="On green" title="On green" aria-pressed="true"></button>
+              <button data-paper="day" aria-label="On paper" title="On paper" aria-pressed="false"></button>
+              <button data-paper="ink" aria-label="One ink" title="One ink" aria-pressed="false"></button>
+          </div>
+        </div>
+        <div class="equipment">
+          <a class="gear" href="board/index.html#kit-boot"><img width="220" height="220" loading="lazy" src="marks/boot.webp" alt="Walking boot"></a>
+          <a class="gear" href="board/index.html#kit-pack"><img width="220" height="220" loading="lazy" src="marks/pack.webp" alt="Hill pack"></a>
+          <a class="gear" href="board/index.html#kit-poles"><img width="220" height="220" loading="lazy" src="marks/poles.webp" alt="Walking poles"></a>
+          <a class="gear" href="board/index.html#kit-hat"><img width="220" height="220" loading="lazy" src="marks/hat.webp" alt="Woolly hat"></a>
+        </div>
+      </div>
+      <div class="proof-tail">
+        <div class="tabs" role="group" aria-label="Choose a club mark">
+          <button data-logo="walkers" aria-pressed="true">Walking pair</button>
+          <button data-logo="pack" aria-pressed="false">Hill pack</button>
+        </div>
+        <a class="inline" href="marks/Sneem-logos.zip" download>Save both logos <svg class="glyph save" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/>
+</svg></a>
+      </div>
+      <div class="specimen" id="type">
+        <div class="type-head"><h3>Sneem Tide</h3><p>Type a place name and try the lettering.</p></div>
+        <div class="sample-line">
+          <input type="text" spellcheck="false" maxlength="30" id="type-name" value="Caherdaniel" aria-label="Try the club typeface" placeholder="Sneem">
+          <button id="next-name" class="round" aria-label="Try another place name" title="Try another place name"><svg class="arrow right" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13.5 4.8 21 12l-7.5 7.2"/></svg></button>
+        </div>
+        <div class="adjust">
+          <label>Width <input aria-label="Width" id="width-axis" type="range" min="74" max="116" value="91"></label>
+          <label>Lean <input aria-label="Lean" id="lean-axis" type="range" min="0" max="13" value="5"></label>
+          <label>Tide <input aria-label="Tide" id="tide-axis" type="range" min="-100" max="100" value="-20"></label>
+          <button id="type-reset" type="button" class="inline">Reset</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="photos" class="section photographs" aria-labelledby="after-head">
+    <div class="wrap">
+      <div class="intro">
+        <div><p class="kicker">The photo posts</p><h2 id="after-head">After <em>the walk.</em></h2></div>
+        <p>One photograph asks a question. The next one answers it. These are the walkers’ own pictures from two Sundays in Kerry.</p>
+      </div>
+      <div class="tabs" role="group" aria-label="Photo walk">
+<button data-album="0" aria-pressed="true">Dromid to Sneem</button><button data-album="1" aria-pressed="false">Caherdaniel Loop</button>      </div>
+      <div class="pairing">
+        <figure>
+          <img id="snapshot" src="art/ridge-1360.webp" loading="lazy" alt="Walkers in single file above a valley. A few white dots are visible on the left." width="1360" height="1024">
+        </figure>
+        <div class="remark">
+          <div aria-live="polite" aria-atomic="true">
+            <p class="kicker" id="taken">18 October 2026 · 2.53 pm</p>
+            <h3 id="words">Can you spot Sneem?</h3>
+          </div>
+          <div class="turns">
+            <button type="button" id="last-shot" class="round" aria-label="Previous photograph"><svg class="arrow left" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13.5 4.8 21 12l-7.5 7.2"/></svg></button>
+            <span class="count" id="shot-n">01 / 03</span>
+            <button type="button" id="next-shot" class="round" aria-label="Next photograph"><svg class="arrow right" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13.5 4.8 21 12l-7.5 7.2"/></svg></button>
+          </div>
+          <a href="board/index.html#post-dromid" class="inline" id="social-link">See the Facebook post <svg class="arrow right" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13.5 4.8 21 12l-7.5 7.2"/></svg></a>
+          <a href="https://photos.app.goo.gl/A5GHiAHGeBQgAFHHA" class="inline" id="original-link" rel="noreferrer">52 originals on Google Photos <svg class="arrow slant" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13.5 4.8 21 12l-7.5 7.2"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="end" id="workshop">
+    <div class="wrap">
+      <div>
+        <p class="kicker">Club board</p>
+        <h2>Make a <em>poster.</em></h2>
+        <p>Pick a landscape, set a date and take away a post or a full-height story.</p>
+        <div class="actions"><a href="studio/index.html" class="button">Open poster maker <svg class="arrow right" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13.5 4.8 21 12l-7.5 7.2"/></svg></a><a href="board/index.html" class="inline">View all designs <svg class="arrow slant" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13.5 4.8 21 12l-7.5 7.2"/></svg></a></div>
+      </div>
+      <a class="stack" href="studio/index.html?walk=oak" aria-label="Try the Lord Brandon’s Cottage poster">
+<img loading="lazy" width="648" height="1152" src="films/river.jpg" alt=""><img loading="lazy" width="648" height="1152" src="films/beara.jpg" alt=""><img loading="lazy" width="648" height="1152" src="films/oak.jpg" alt="">      </a>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Horizon home"><img class="sign" width="600" height="160" src="marks/walkers-night.svg" alt="Sneem Walking Club"></a>
+    <p>A design proposal for Sneem Walking Club,<br>County Kerry, Ireland.</p>
+    <nav aria-label="More about Sneem">
+      <a href="https://lemonchic.github.io/sneem/">Website preview <svg class="arrow slant" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13.5 4.8 21 12l-7.5 7.2"/></svg></a>
+      <a href="https://sneemwalkingclub.ie/walks/">Club programme <svg class="arrow slant" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13.5 4.8 21 12l-7.5 7.2"/></svg></a>
+      <a href="credits.txt">Credits</a>
+    </nav>
+    <a href="#top" class="round" aria-label="Back to the top"><svg class="arrow up" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13.5 4.8 21 12l-7.5 7.2"/></svg></a>
+  </div>
+</footer>
+<dialog class="cinema" id="cinema" aria-labelledby="film-name">
+  <div class="cinema-page">
+    <button class="dismiss round" type="button" aria-label="Close film" autofocus><svg class="glyph close" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path d="m5 5 14 14m0-14L5 19"/>
+</svg></button>
+    <div class="projection"><video controls playsinline preload="none" aria-labelledby="film-name" aria-describedby="film-summary"></video></div>
+    <div class="film-copy">
+      <div class="film-steps"><button class="round" data-change="-1" aria-label="Previous film"><svg class="arrow left" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13.5 4.8 21 12l-7.5 7.2"/></svg></button><span id="film-position"></span><button class="round" data-change="1" aria-label="Next film"><svg class="arrow right" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13.5 4.8 21 12l-7.5 7.2"/></svg></button></div>
+      <p class="kicker" id="film-date"></p>
+      <h2 id="film-name"></h2>
+      <p id="film-summary"></p>
+      <div class="seek" role="group" aria-label="Jump to a scene"></div>
+      <details class="transcript"><summary>Film notes</summary><p></p><ol></ol><a href="https://sneemwalkingclub.ie/walks/">Check the club programme <svg class="arrow slant" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13.5 4.8 21 12l-7.5 7.2"/></svg></a></details>
+      <div class="actions">
+        <a id="save-film" class="button cream" download>Save film <svg class="glyph save" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/>
+</svg></a>
+        <a id="make-film" class="inline">Make a poster <svg class="arrow right" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13.5 4.8 21 12l-7.5 7.2"/></svg></a>
+        <button type="button" class="inline" id="link-film"><svg class="glyph link" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path d="M8.8 14.8 15 8.6M10 6l1.9-2a5.55 5.55 0 0 1 7.9 7.8l-2 2M14 18l-1.9 2a5.55 5.55 0 0 1-7.9-7.8l2-2"/>
+</svg> <span>Copy link</span></button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

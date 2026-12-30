@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en-IE" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Poster maker · Sneem Walking Club</title>
+  <meta name="description" content="A visual identity for Sneem Walking Club in County Kerry. Watch five Sunday films, turn a relief map and make a walk poster in the club’s lettering.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f5f0e5">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Poster maker · Sneem Walking Club">
+  <meta property="og:description" content="Five walks in Kerry, from the first light on Knockatee to a January snow line. Films, lettering, posters and an interactive relief map.">
+  <meta property="og:url" content="https://lemonchic.github.io/sneem-design/studio/">
+  <meta property="og:image" content="https://lemonchic.github.io/sneem-design/art/horizon.jpg">
+  <meta property="og:image:alt" content="One walker gives another a hand above a rock ledge in pink morning light.">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://lemonchic.github.io/sneem-design/studio/">
+  <link rel="icon" href="../marks/walkers-tab.svg" type="image/svg+xml">
+  <link rel="preload" href="../art/Tide.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../art/Manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../show.css">
+<link rel="stylesheet" href="../studio.css">  <script defer src="../collection.js"></script>
+  <script defer src="../show.js"></script>
+<script defer src="../print.js"></script><script defer src="../studio.js"></script></head>
+<body class="studio" id="top">
+  <a class="skip" href="#main">Skip to content</a>
+<header class="tools-head">
+  <a href="../index.html" class="brand" aria-label="Sneem Walking Club, back to Horizon"><img class="sign" width="600" height="160" src="../marks/walkers-day.svg" alt="Sneem Walking Club"></a>
+  <nav aria-label="Design collection">
+    <a class="inline" href="../index.html">Horizon</a>
+    <a class="inline" href="../board/index.html"><svg class="glyph grid" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>
+</svg> Club board</a>
+  </nav>
+</header>
+<main id="main">
+  <div class="studio-layout">
+    <section class="bench" aria-label="Poster preview">
+      <div class="bench-top">
+        <div class="switch" aria-label="Poster size" role="group">
+          <button data-size="post" aria-pressed="true">Post <small>4 : 5</small></button>
+          <button data-size="story" aria-pressed="false">Story <small>9 : 16</small></button>
+        </div>
+      </div>
+      <button class="sheet" title="Enlarge poster" id="enlarge" aria-label="Enlarge poster" type="button" disabled>
+        <canvas aria-label="Walk poster" width="1080" height="1350"></canvas>
+        <span><svg class="glyph fit" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/>
+</svg></span>
+      </button>
+      <div class="bench-base">
+        <output id="dimensions">1080 × 1350</output>
+        <button class="mini-open" type="button">Full view <svg class="glyph fit" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/>
+</svg></button>
+      </div>
+    </section>
+    <section class="setter" aria-labelledby="create-title">
+      <div class="set-head"><h1 id="create-title">Poster <em>maker.</em></h1>
+        <button id="restart" class="inline" type="button">Reset</button>
+      </div>
+      <form aria-label="Edit your poster" autocomplete="off">
+        <div class="choose">
+          <label for="walk">Start with a walk</label>
+          <select id="walk">
+<option value="beara">Knockatee · 29 Nov</option><option value="atlantic">Bolus Head · 22 Nov</option><option value="river">Blackwater Bridge · 13 Dec</option><option value="oak">Lord Brandon’s Cottage · 8 Nov</option><option value="snow">Caherdaniel · 10 Jan</option>          </select>
+        </div>
+        <fieldset>
+          <legend>Picture</legend>
+          <div class="views">
+            <button type="button" data-scene="beara" title="Knockatee" aria-label="Use Knockatee landscape" aria-pressed="true"><img width="74" height="64" src="../hills/beara.webp" alt=""></button>
+            <button type="button" data-scene="atlantic" title="Bolus Head" aria-label="Use Bolus Head landscape" aria-pressed="false"><img width="74" height="64" src="../hills/atlantic.webp" alt=""></button>
+            <button type="button" data-scene="river" title="Blackwater Bridge" aria-label="Use Blackwater Bridge landscape" aria-pressed="false"><img width="74" height="64" src="../hills/river.webp" alt=""></button>
+            <button type="button" data-scene="oak" title="Lord Brandon’s Cottage" aria-label="Use Lord Brandon’s Cottage landscape" aria-pressed="false"><img width="74" height="64" src="../hills/oak.webp" alt=""></button>
+            <button type="button" data-scene="snow" title="Caherdaniel" aria-label="Use Caherdaniel landscape" aria-pressed="false"><img width="74" height="64" src="../hills/snow.webp" alt=""></button>
+            <button type="button" id="mine" aria-label="Choose your own photograph" title="Choose your own photograph"><svg class="glyph plus" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 12h16M12 4v16"/>
+</svg></button>
+          </div>
+          <input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
+          <p class="hint"><button type="button" id="choose-photo">Use your own photo</button> <span>It stays on this device.</span></p>
+          <p id="file-note" role="status" hidden></p>
+        </fieldset>
+        <fieldset class="text-fields">
+          <legend class="sr">Poster text</legend>
+          <label>Date<input type="text" name="date" maxlength="29" spellcheck="false"></label>
+          <label>Walk name<input type="text" name="title" maxlength="40" spellcheck="false"></label>
+          <label>Second line<input type="text" name="accent" maxlength="34" spellcheck="false"></label>
+          <label>Footnote<input type="text" name="footer" maxlength="42" spellcheck="false"></label>
+        </fieldset>
+        <details id="more">
+          <summary>Colours, symbols and lettering <svg class="glyph plus" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 12h16M12 4v16"/>
+</svg></summary>
+          <div class="extras">
+            <label>Ink colours<select id="palette">
+              <option value="local">Follow landscape</option>
+<option value="beara">First light</option><option value="atlantic">Atlantic rain</option><option value="river">Overcast</option><option value="oak">Mountain mist</option><option value="snow">Snow</option>            </select></label>
+            <label>Club logo<select id="mark">
+              <option value="walkers">Walking pair</option><option value="pack">Hill pack</option>
+            </select></label>
+            <fieldset class="which">
+              <legend>Hiking symbol</legend>
+              <div><button type="button" aria-pressed="false" data-gear="boot" aria-label="Walking boot" title="Walking boot"><img src="../marks/boot.webp" width="49" height="49" alt=""></button><button type="button" aria-pressed="false" data-gear="pack" aria-label="Hill pack" title="Hill pack"><img src="../marks/pack.webp" width="49" height="49" alt=""></button><button type="button" aria-pressed="false" data-gear="poles" aria-label="Walking poles" title="Walking poles"><img src="../marks/poles.webp" width="49" height="49" alt=""></button><button type="button" aria-pressed="false" data-gear="hat" aria-label="Woolly hat" title="Woolly hat"><img src="../marks/hat.webp" width="49" height="49" alt=""></button><button type="button" aria-pressed="false" data-gear="none">None</button></div>
+            </fieldset>
+            <label>Text size<input id="letter-size" type="range" min="82" max="112" value="100" class="knob"></label>
+            <label class="tick"><input id="highlight" type="checkbox" checked>Highlight the second line</label>
+          </div>
+        </details>
+      </form>
+      <div class="actions">
+        <button id="png" class="button" disabled>Save PNG <svg class="glyph save" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/>
+</svg></button>
+        <button id="look" class="inline" type="button"><svg class="glyph fit" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/>
+</svg> Preview</button>
+        <button id="caption" class="inline" type="button" aria-label="Copy caption"><svg class="glyph copy" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<rect x="8" y="7" width="12" height="14" rx="1"/><path d="M15 4V2H3v15h2"/>
+</svg> <span class="long-label">Copy caption</span><span class="short-label">Caption</span></button>
+      </div>
+      <p class="caption-note">These are design examples. Check the <a href="https://sneemwalkingclub.ie/walks/" target="_blank" rel="noopener">club programme <svg class="arrow slant" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13.5 4.8 21 12l-7.5 7.2"/></svg></a> before sharing a walk.</p>
+      <p class="issue" role="alert" hidden></p>
+      <noscript>Turn on JavaScript for the poster maker. <a href="../index.html#films">See the walk designs.</a></noscript>
+    </section>
+  </div>
+  <dialog class="full" aria-label="Large poster preview">
+    <button class="round dismiss" aria-label="Close preview"><svg class="glyph close" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path d="m5 5 14 14m0-14L5 19"/>
+</svg></button>
+    <canvas width="1080" height="1350"></canvas>
+  </dialog>
+</main>
+<div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,140 @@
+Horizon · A design collection for Sneem Walking Club
+https://lemonchic.github.io/sneem-design/
+
+Design concept by Lemonchic. The club publishes current information at
+https://sneemwalkingclub.ie/walks/
+
+The animated panoramas use the 3D performances and print stock from Five Sundays with a separate lens for each screen shape. The announcements and posters are examples. The January study identifies the meeting time as unconfirmed. The sample weather is illustrative. The poster maker uses the same hill scenes and four kit illustrations. The five pub comparisons use the registered icon and street views from the films.
+
+The eight photographs appear with the owner's permission. Please ask the photographers before reuse. Existing copyright and licences continue to apply. Map data and adaptations are credited below.
+
+Five Sundays
+
+The four 2026 invitations are based on past entries in the club programme. The 10 January 2027 study is based on the named walk to the Liberator House. Its time and exact start remain to be confirmed. The weather, people and street lighting are illustrative. The films use rear views, distant figures and silhouettes. They make no prediction about actual weather.
+
+The pub is the meeting place in Sneem. The single landscape pin identifies the start on foot. The picture in that pin shows the local setting or the destination. The moving terrain illustrates the relative positions of the stops. Use the club’s published directions for travel.
+
+Club programme
+https://sneemwalkingclub.ie/walks/
+https://sneem.ie/dan-murphys-bar/
+
+Trying a first walk
+The club welcomes prospective members as visitors on Group B walks. Contact the club first to arrange a suitable walk. This invitation is for a future Sunday.
+https://sneemwalkingclub.ie/our-club/
+https://sneemwalkingclub.ie/contact-us/
+sneemwalkingclub@gmail.com
+
+Reference photographs
+
+Our new street and landscape pictures were generated and enlarged in Midjourney. The real photographs below guided their architecture and setting. The pub closes each film on an empty street. The roof and terrace are registered over separate Midjourney skies. The January picture pin contains a photograph from the club’s Caherdaniel Loop on 1 November 2026, reproduced with the owner’s approval. It shows the area in autumn. The original photograph is unchanged.
+
+Dan Murphy’s Bar, Sneem · N Chadwick
+https://www.geograph.org.uk/photo/5996352
+Derrycunihy Church · N Chadwick
+https://www.geograph.ie/photo/5993714
+Bolus Head · Robert Wilcox
+https://www.geograph.ie/photo/505974
+Knockatee · Nigel Cox
+https://www.geograph.ie/photo/263209
+River Blackwater · David Purchase
+https://www.geograph.org.uk/photo/4940009
+The Geograph photographs and the illustrated adaptations of those photographs are shared under Creative Commons Attribution-ShareAlike 2.0.
+https://creativecommons.org/licenses/by-sa/2.0/
+
+Google Street View was used to compare the gable, roof, lettering, doors and terrace. No Google imagery is embedded.
+July 2026 · https://www.google.com/maps/@?api=1&map_action=pano&pano=1fzU74yveYw4Tao53IIidw&heading=56.54
+July 2026 · https://www.google.com/maps/@?api=1&map_action=pano&pano=jX2GYklwi9b8SOVNDejVKQ&heading=17.43&pitch=10.78&fov=37.5
+September 2019 · https://www.google.com/maps/@?api=1&map_action=pano&pano=GDnNRztrzlv0nJSbZZAZ2w&heading=309.99
+
+Blackwater Bridge
+The large arch spans 6.10 m and the smaller arch spans 4.40 m. Other details of the model are illustrative.
+Transport Infrastructure Ireland · Plate 2-38
+https://www.tii.ie/media/5c2gmbze/516_r4_yr_nis.pdf#page=44
+
+The €5 bus
+The coast road is one of 145 national and regional road lines in the relief. The bus and its scale are illustrative. The local road is a section of the N70 in the national road dataset, simplified to fit the illustrated map. This animation does not document the driver's exact journey.
+
+Roads © Tailte Éireann, Roads – National 250k Map Of Ireland. Generalised for reference. Used under CC BY 4.0.
+https://www.arcgis.com/home/item.html?id=61c59828f60e471095f9945bb59a69e1
+https://data.gov.ie/dataset/roads-national-250k-map-of-ireland
+https://creativecommons.org/licenses/by/4.0/
+
+Places and terrain
+
+© OpenStreetMap contributors · Open Database License
+https://www.openstreetmap.org/copyright
+Dan Murphy’s Bar · https://www.openstreetmap.org/node/1830721536
+Moll’s Gap · https://www.openstreetmap.org/node/258936715
+Derrycunnihy Church · https://www.openstreetmap.org/way/371904441
+American Liberator Monument · https://www.openstreetmap.org/node/3021177163
+Atlantic Bar · https://www.openstreetmap.org/node/1830778305
+Lauragh Church · https://www.openstreetmap.org/way/717169540
+Blackwater Bridge · https://www.openstreetmap.org/way/86273158
+
+Coastline adapted from GSHHG 2.3.6 by Paul Wessel and Walter H. F. Smith via basemap-data-hires 2.0.0, GNU LGPL.
+https://www.soest.hawaii.edu/pwessel/gshhg/
+https://pypi.org/project/basemap-data-hires/2.0.0/
+
+Relief adapted from Mapzen Terrain Tiles, a Linux Foundation project hosted by the AWS Registry of Open Data. Includes European Copernicus data and information funded by the European Union, EU-DEM layers, and contributions from NASA SRTM and NOAA where applicable. Heights are generalised and exaggerated.
+https://registry.opendata.aws/terrain-tiles/
+https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+
+Movement, sound and type
+
+The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
+https://mocap.cs.cmu.edu/
+https://huggingface.co/datasets/codepawl/cmu-mocap-glb
+
+Walking performances from Codepawl’s CMU Motion Capture GLB collection.
+8 November · 91_18 and 82_08
+22 November · 114_08 and 114_07
+29 November · 74_18 and 83_31
+13 December · 91_29, 91_10, 136_20, 111_34, 104_19 and 91_17
+10 January · 81_18, 91_34, 114_13 and 91_27
+
+Universal Base Characters by Quaternius, CC0.
+https://quaternius.com/packs/universalbasecharacters.html
+The boots also use 60 Hz CMU ankle data from kakakim’s SOMA conversion. The conversion credits NVlabs SOMA-X and Kimodo-SOMA. The source motion files stay outside this edition.
+https://huggingface.co/datasets/kakakim/CMU-Mocap-SOMA
+https://huggingface.co/datasets/kakakim/CMU-Mocap-SOMA/blob/main/DATA_LICENSE.md
+
+Knockatee includes a two-person performance adapted from longhoangadc’s climbing footage. The performers’ shared motion was tracked with RTMPose. Silhouettes, depth and the ledge are reconstructed for this one camera, and lower-body movement outside the original view is estimated using a second captured stair climb. The rendering contains no frames of the source film.
+https://pixabay.com/videos/hiker-climbing-cliff-rock-73228/
+https://pixabay.com/service/license-summary/
+https://github.com/open-mmlab/mmpose/tree/main/projects/rtmpose
+
+Updraught is an original club score. It uses a Sound instrumental and separate original field sounds, walking poles and paper. The short film uses a twelve-second edit. No third-party music is included.
+
+Sneem Tide, Dial and the walking pair were developed for these studies. Manrope is included with its SIL Open Font License in art/manrope-OFL.txt.
+
+Around Sneem
+
+The relief shows part of the Kerry Way, the Lomanagh Loop and the Fermoyle Loop around Sneem. The village symbol marks Dan Murphy’s Bar. It does not mark the start of every trail. The club programme is separate. This is a generalised illustration with exaggerated heights. Follow the relevant trail guide, local notices and waymarks for a walk.
+
+Trail lines from the National Trails Register, Sport Ireland Outdoors. Used under CC BY 4.0. Trail IDs 19, 59 and 58. The Kerry Way is cropped to a local section.
+https://data.gov.ie/dataset/national-trails-register
+https://services-eu1.arcgis.com/z1y55jruXrgzzpdi/arcgis/rest/services/NTR_ITM_AIP_View/FeatureServer
+
+Roads © Tailte Éireann, Roads – National 250k Map Of Ireland. Generalised for reference. Used under CC BY 4.0.
+https://www.arcgis.com/home/item.html?id=61c59828f60e471095f9945bb59a69e1
+https://data.gov.ie/dataset/roads-national-250k-map-of-ireland
+
+Both sets of curves were selected, clipped, projected around Sneem, simplified and styled on 29 December 2026.
+https://creativecommons.org/licenses/by/4.0/
+
+Heights from Mapzen Terrain Tiles, a Linux Foundation project hosted by the AWS Registry of Open Data. Produced using Copernicus data and information funded by the European Union – EU-DEM layers. Includes contributions from NASA SRTM and NOAA where applicable. Heights are resampled, smoothed, shaded, exaggerated and quantised for the relief.
+https://registry.opendata.aws/terrain-tiles/
+https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+
+Shore outline adapted from GSHHG 2.3.6 by Paul Wessel and Walter H. F. Smith via basemap-data-hires 2.0.0, GNU LGPL. The coast is shown as a rendered feature.
+https://www.soest.hawaii.edu/pwessel/gshhg/
+https://pypi.org/project/basemap-data-hires/2.0.0/
+
+Village reference © OpenStreetMap contributors
+https://www.openstreetmap.org/node/1830721536
+https://www.openstreetmap.org/copyright
+
+The people and the programme
+
+The photographs were taken on the Dromid and Caherdaniel walks. Please ask the photographers before reusing them. The programme is a dated snapshot. Confirm details with the club.
+https://sneemwalkingclub.ie/walks/
