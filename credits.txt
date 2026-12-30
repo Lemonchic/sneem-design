@@ -4,11 +4,28 @@ https://lemonchic.github.io/sneem-design/
 Design concept by Lemonchic. The club publishes current information at
 https://sneemwalkingclub.ie/walks/
 
-The animated panoramas use the 3D performances and print stock from Five Sundays with a separate lens for each screen shape. The announcements and posters are examples. The January study identifies the meeting time as unconfirmed. The sample weather is illustrative. The poster maker uses the same hill scenes and four kit illustrations. The current film edition is silent. The five pub comparisons use the registered icon and street views from the films.
+The animated panoramas use the 3D performances and print stock from Five Sundays with a separate lens for each screen shape. The announcements and posters are examples. The January study identifies the meeting time as unconfirmed. The sample weather is illustrative. The poster maker uses the same hill scenes and four kit illustrations. The five pub comparisons pair a simplified map symbol with a view of the street. The terrace appears when the street comes into view.
 
 The eight photographs appear with the owner's permission. Please ask the photographers before reuse. Existing copyright and licences continue to apply. Map data and adaptations are credited below.
 
-Five Sundays
+Five Sundays · Sound Studies
+
+Blackwater Bridge · Under the Arch v06
+Lord Brandon’s Cottage · Wait for Me v02
+Knockatee · Handhold v02
+Bolus Head · Salt Grass v03
+Caherdaniel · One Warm Window v01
+
+The five 30-second reels use the film mixes from Five Sundays 3. The instrumental performances were made with OpenAI Sound, then arranged and mixed to picture in Sound Studies. The film mixes include outdoor ambience and the sound of unfolding paper. These sounds illustrate the scene. The twelve-second preview and the landscape loops are silent.
+
+Stream at Blackwater · Swale by Siddharth Patil (Ksd5)
+https://commons.wikimedia.org/wiki/File:Swale.ogg
+Surf and terns at Bolus Head · Vagues et Sternes by DenisChardonnet
+https://commons.wikimedia.org/wiki/File:DenisChardonnet_-_Vagues_et_Sternes.ogg
+Both recordings were edited for the films and released under CC0.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Five Sundays · Places and artwork
 
 The four 2026 invitations are based on past entries in the club programme. The 10 January 2027 study is based on the named walk to the Liberator House. Its time and exact start remain to be confirmed. The weather, people and street lighting are illustrative. The films use rear views, distant figures and silhouettes. They make no prediction about actual weather.
 
@@ -26,7 +43,11 @@ sneemwalkingclub@gmail.com
 
 Reference photographs
 
-Our new street and landscape pictures were generated and enlarged in Midjourney. The real photographs below guided their architecture and setting. The pub closes each film on an empty street. The roof and terrace are registered over separate Midjourney skies. The January picture pin contains a photograph from the club’s Caherdaniel Loop on 1 November 2026, reproduced with the owner’s approval. It shows the area in autumn. The original photograph is unchanged.
+Our new street and landscape pictures were generated and enlarged in Midjourney. The real photographs below guided their architecture and setting. The pub closes each film on an empty street. The roof and terrace are registered over separate Midjourney skies. The January pin is a Midjourney winter illustration of the coral corner on the N70 in Caherdaniel. N Chadwick photographed the original scene on 29 July 2018. The winter adaptation changes the season, lighting and roadside detail. It marks the village, not a confirmed assembly point.
+N70 at Caherdaniel · N Chadwick · Geograph Britain and Ireland
+https://commons.wikimedia.org/wiki/File:N70_at_Caherdaniel_-_geograph.org.uk_-_6002744.jpg
+Photograph and adapted pin illustration · CC BY-SA 2.0
+https://creativecommons.org/licenses/by-sa/2.0/
 
 Dan Murphy’s Bar, Sneem · N Chadwick
 https://www.geograph.org.uk/photo/5996352
@@ -79,7 +100,7 @@ Relief adapted from Mapzen Terrain Tiles, a Linux Foundation project hosted by t
 https://registry.opendata.aws/terrain-tiles/
 https://github.com/tilezen/joerd/blob/master/docs/attribution.md
 
-Movement, sound and type
+Movement and type
 
 The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
 https://mocap.cs.cmu.edu/

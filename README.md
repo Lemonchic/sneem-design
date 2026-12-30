@@ -6,7 +6,7 @@
 
 A design proposal for a walking club in County Kerry. Start on Knockatee at first light, turn the map over Sneem, or see how a pub symbol becomes a street print.
 
-- [Watch the 12-second film](https://lemonchic.github.io/sneem-design/#film-horizons) or explore the five full walk films, each with scene controls and notes. This edition is silent.
+- [Play all five walks with sound](https://lemonchic.github.io/sneem-design/#film-sundays) from Blackwater Bridge to Caherdaniel. Each 30-second film has its own original score, scene controls and captions. The [12-second landscape preview](https://lemonchic.github.io/sneem-design/#film-horizons) is silent.
 - [Open the club board](https://lemonchic.github.io/sneem-design/board/) to browse posters, photo posts, lettering, illustrations and short films. Switch to the movable board to arrange pieces together.
 - [Make a poster](https://lemonchic.github.io/sneem-design/studio/) in post or story format. A photo you choose stays in your browser. Download your PNG and copy the caption to share it yourself.
 - [See the club website design](https://lemonchic.github.io/sneem/) on its own.

@@ -151,6 +151,9 @@ em{font-style:normal;color:var(--accent)}
 .intro>p,.end p:not(.kicker){max-width:31em;color:var(--soft);text-wrap:pretty;font-size:clamp(16px,1.31vw,23px)}
 .intro>p{margin-bottom:.53em;max-width:min(38vw,32em)}
 .films{padding-bottom:clamp(50px,6vw,120px)}
+.screening{margin-top:.5em;color:var(--ink)}
+.screening span{font-size:.87em;color:var(--soft);font-weight:600}
+.screening .glyph{width:.9em;height:.9em}
 .browse{display:none}
 .poster-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.22vw,28px)}
 .movie{text-decoration:none;display:block}
@@ -278,6 +281,8 @@ dialog::backdrop{background:#0b211fd4}
 .film-copy .kicker{color:var(--gold);margin:.1rem 0 .58rem}
 .film-copy h2{font-size:clamp(56px,6vw,107px);line-height:1.04;margin-bottom:.3em}
 .film-copy>p{max-width:27em;text-wrap:pretty}
+#film-music{color:var(--gold);font-size:var(--small);font-weight:650;margin-top:.85em}
+#film-music::before{content:'♫';display:inline-block;margin-right:.55em;font:1.04em Georgia,serif}
 .film-steps{display:flex;align-items:center;gap:1.28rem;margin-bottom:clamp(24px,4svh,74px)}
 .film-steps span{font-size:var(--small);font-weight:650;font-feature-settings:"tnum"}
 .seek{margin:1.7rem 0 1.14rem;display:flex;flex-wrap:wrap;gap:.45rem}

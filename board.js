@@ -258,9 +258,14 @@
       });
       shared=row.caption;
     }else if(kind==='street'){
-      desc.textContent='Dan Murphy’s Bar in the '+row.name+' film. The projecting terrace roof stays in place as the symbol becomes a street print.';
+      desc.textContent='Dan Murphy’s Bar in the '+row.name+' film. The camera moves in over Sneem. The terrace comes into view with the street.';
       versions([['icon','Map symbol'],['street','Street print']],'street',v=>{
-        showArt('../signs/'+key+'-'+v+'.webp','Save WebP',c.alt);
+        const icon=v==='icon';
+        showArt('../signs/'+key+'-'+v+'.webp',icon?'Save SVG':'Save WebP',icon?'Flat map symbol of Dan Murphy’s Bar with one lit window.':c.alt);
+        if(icon){
+          dl.href=asset('signs/'+key+'.svg');
+          dl.download='Sneem-'+key+'-pub.svg';
+        }
       });
       about.textContent='Illustration after N Chadwick, Geograph · CC BY-SA 2.0';
     }else if(kind==='logo'){
@@ -286,8 +291,8 @@
       lastPhoto=activeAlbum.pictures[Number(pick)-1]?Number(pick)-1:0;showPhoto(0);
     }
     if(!related.hidden){
-      $('span',related).textContent=kind==='poster'?'Watch film':'Watch the reveal';
-      const when=kind==='poster'?0:row.chapters.at(-1)[1]-.65;
+      $('span',related).textContent=kind==='poster'?'Watch film':'Follow the map';
+      const when=kind==='poster'?0:row.chapters.at(-1)[1]-.25;
       related.href=asset('films/'+key+'.mp4')+'#t='+when.toFixed(2);
       related.onclick=e=>{
         if(e.ctrlKey||e.metaKey)return;

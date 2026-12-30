@@ -2,7 +2,7 @@
    Original photos are always drawn whole, with no crop, filter or overlay. */
 (() => {
   'use strict';
-  const {root,save}=window.Club;
+  const {asset,save}=window.Club;
   const {walks}=window.Sneem;
   const cache=new Map();
   const serif='Tide,Georgia,serif';
@@ -12,7 +12,7 @@
       const img=new Image();
       img.onload=()=>yes(img);
       img.onerror=()=>{cache.delete(path);no(new Error('Could not load '+path))};
-      img.src=root+path;
+      img.src=asset(path);
     });
     cache.set(path,task);
     return task;

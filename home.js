@@ -12,12 +12,17 @@
     const label=name=>walks[name].name;
     const variant=()=>wide.matches?'wide':'narrow';
     const choose=i=>'hills/'+hills[i]+'-'+variant();
-    let active=null,visible=false,index=0,busy=false,epoch=0;
+    const requested=new URLSearchParams(location.search).get('landscape');
+    let active=null,visible=false,index=Math.max(0,hills.indexOf(requested)),busy=false,epoch=0;
     let running=!reduced.matches&&!saveData,altRAF=0;
     const onStage=()=>visible&&!document.hidden&&!$('#cinema').open;
     const canPlay=()=>running&&onStage();
     function stampLocation(){
       const walk=hills[index];
+      const action=$('.watch');
+      action.dataset.film=walk;
+      action.href=asset('films/'+walk+'.mp4');
+      action.setAttribute('aria-label','Watch '+label(walk)+' with sound');
       $('.location .place').textContent=label(walk);
       $('.location .conditions').textContent=walks[walk].weather;
       $('.weather b').textContent=pad(index+1);
@@ -103,6 +108,7 @@
     document.addEventListener('cinema:open',sync);
     document.addEventListener('cinema:close',sync);
     window.addEventListener('pageshow',sync);
+    if(requested&&index>0)still();
     stampLocation();
   }
   function browse(){
@@ -136,11 +142,11 @@
     }
     function show(i){
       const b=angles[cycle(i,angles.length)],slug=b.dataset.street,info=walks[slug];
-      const time=info.chapters.at(-1)[1]-.65;
+      const time=info.chapters.at(-1)[1]-.25;
       pressed(angles,b);
       $('.street-caption').textContent=info.name;
-      icon.src='signs/'+slug+'-icon.webp';
-      pub.src='signs/'+slug+'-street.webp';
+      icon.src=asset('signs/'+slug+'-icon.webp');
+      pub.src=asset('signs/'+slug+'-street.webp');
       pub.alt='Dan Murphy’s Bar and the side terrace in the '+info.name+' print.';
       link.href=asset('films/'+slug+'.mp4')+'#t='+time.toFixed(2);
       link.dataset.film=slug;

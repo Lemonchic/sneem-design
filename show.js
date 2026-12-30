@@ -76,7 +76,8 @@
   window.Club={$,all,pad,stamp,cycle,pressed,root,asset,reduced,toggle,notice,copy,save,changeHash,returnTo,copyLink};
   if(!screen)return;
   const films=window.Sneem.films;
-  const sequence=Object.keys(films);
+  const singles=Object.keys(films), series=window.Sneem.screening;
+  let sequence=singles;
   const video=$('video',screen), stepper=$('.seek',screen);
   const summary=$('#film-summary'), saveFilm=$('#save-film'), maker=$('#make-film');
   let key='',previousHash='',lastCue=-2,session=0;
@@ -93,7 +94,8 @@
   share.onclick=copyLink;
   function pointTo(seconds,open=false){
     const t=Math.max(0,Math.min(seconds||0,films[key].seconds-.1));
-    changeHash('#film-'+key+(t>0?'-'+Number(t.toFixed(3)):''),open);
+    const handle=sequence===series&&key===series[0]&&t===0?'sundays':key;
+    changeHash('#film-'+handle+(t>0?'-'+Number(t.toFixed(3)):''),open);
     $('span',share).textContent=t>0?'Copy link at '+stamp(t):'Copy link';
   }
   function startAt(seconds){
@@ -103,8 +105,9 @@
     focusCue();
     video.play().catch(()=>{});
   }
-  function exhibit(slug,seconds=0,start=true){
+  function exhibit(slug,seconds=0,start=true,playlist=false){
     if(!Object.hasOwn(films,slug))return;
+    sequence=playlist&&series.includes(slug)?series:singles;
     const item=films[slug];
     const epoch=++session;
     const opening=!screen.open&&start;
@@ -119,10 +122,14 @@
     lastCue=-2;
     $('.transcript',screen).open=false;
     const order=sequence.indexOf(key)+1;
-    $('#film-position').textContent=pad(order)+' / '+pad(sequence.length);
-    $('#film-date').textContent=item.date+(slug==='horizons'?' · 12 seconds':slug==='snow'?' · Study':' · Archive');
+    const position=$('#film-position');
+    position.textContent=pad(order)+' / '+pad(sequence.length);
+    position.setAttribute('aria-label',(playlist?'Five Sundays, film ':'Film ')+order+' of '+sequence.length);
+    $('#film-date').textContent=item.date+(slug==='horizons'?' · 12 seconds · Silent':slug==='snow'?' · Study':' · Archive');
     $('#film-name').textContent=item.name;
     summary.textContent=item.note;
+    $('#film-music').hidden=!item.music;
+    $('#film-music').textContent=item.music?'Original score · '+item.music:'';
     $('.transcript p').textContent=item.detail;
     $('.transcript ol').replaceChildren(...item.cues.map(label=>{
       const line=document.createElement('li');
@@ -164,8 +171,12 @@
     focusCue();
   }
   function next(n){
-    exhibit(sequence[cycle(sequence.indexOf(key)+n,sequence.length)]);
+    exhibit(sequence[cycle(sequence.indexOf(key)+n,sequence.length)],0,true,sequence===series);
   }
+  video.addEventListener('ended',()=>{
+    if(!video.ended||!screen.open||sequence!==series||document.hidden)return;
+    if(sequence.indexOf(key)<sequence.length-1)next(1);
+  });
   screen.addEventListener('close',()=>{
     // A rapid Forward can reopen the film before the older close event runs.
     if(screen.open)return;
@@ -190,11 +201,12 @@
     const a=e.target.closest('[data-film]');
     if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||!screen.showModal)return;
     e.preventDefault();
-    exhibit(a.dataset.film,Number(a.dataset.at||0));
+    exhibit(a.dataset.film,Number(a.dataset.at||0),true,a.hasAttribute('data-series'));
   });
   function readHash(){
     const match=/^#film-([a-z]+)(?:-(\d+(?:\.\d+)?))?$/.exec(location.hash);
-    if(match)exhibit(match[1],Number(match[2]||0),false);
+    if(match?.[1]==='sundays')exhibit(series[0],0,false,true);
+    else if(match)exhibit(match[1],Number(match[2]||0),false);
     else if(screen.open)screen.close('navigation');
   }
   document.addEventListener('visibilitychange',()=>{if(document.hidden)video.pause()});

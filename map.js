@@ -456,7 +456,7 @@
     const inkDpr=()=>Math.min(window.devicePixelRatio||1,2,2880/width,1800/height);
     let earth,width=0,height=0,frame=0,last,travel=null,ready=false,visible=false;
     let choice=0,flat=false,turn=0,grip=null;
-    let first=!reduced();
+    let first=!reduced(),docked=false;
     function frameAt(state,moving){
       if(!width||!height)return;
       last=state;
@@ -493,7 +493,7 @@
       cloud.style.setProperty('--gust',(-v.sin*4.4-3*(1-state.progress))+'%');
       if(!ready){page.classList.add('surveyed');ready=true}
     }
-    function stop(){cancelAnimationFrame(frame);frame=0;travel=null}
+    function stop(){cancelAnimationFrame(frame);frame=0;travel=null;docked=false}
     function pose(enter=1){return camera(field,width,height,choice,flat,turn,enter)}
     function finish(){
       stop();
@@ -509,7 +509,17 @@
       const state={...to};
       for(const k of ['x','y','scale','tilt','bearing','position','across','lens','raise'])state[k]=mix(from[k],to[k],s);
       state.progress=draw?clamp(0,1,(p-.08)/.91):to.progress;
-      if(p>=1){finish();return}
+      if(p>=1){
+        if(travel.meeting){
+          travel=null;
+          frameAt(to,false);
+          docked=true;
+          // Use native anchor navigation for normal history, focus and Back.
+          location.hash=flag.hash;
+          return;
+        }
+        finish();return;
+      }
       frameAt(state,true);
       frame=requestAnimationFrame(tick);
     }
@@ -519,6 +529,23 @@
       if(!visible||reduced()||document.hidden||!width){finish();return}
       const from=opening?pose(0):last;
       travel={start:performance.now(),from,to:pose(),span:opening?3000:draw?1720:650,draw};
+      frame=requestAnimationFrame(tick);
+    }
+    // Only the design collection connects a click on the surveyed village
+    // to the street comparison. The club website keeps its directions link.
+    function approach(event){
+      if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey||
+         !visible||!last||reduced()||document.hidden||docked||location.hash===flag.hash)return;
+      if(travel?.meeting){finish();return}
+      event.preventDefault();
+      first=false;stop();
+      // Keep the symbol at reading size and change the camera on the actual
+      // relief. Roads and ridges go through the regular depth pass throughout.
+      const to={...last,x:0,y:0,across:.5,position:choice===0?.585:.418,
+        scale:last.scale*clamp(1.7,3.8,width/(last.scale*5400)),
+        tilt:flat?last.tilt:Math.PI*.295,
+        bearing:flat?0:last.bearing*.73,progress:1};
+      travel={start:performance.now(),from:last,to,span:920,draw:false,meeting:true};
       frame=requestAnimationFrame(tick);
     }
     function select(which){
@@ -581,6 +608,16 @@
     for(const [i,b] of buttons.entries())b.addEventListener('click',()=>{select(i);view();animate(true)});
     for(const b of all('[data-turn-map]'))b.addEventListener('click',()=>steer(Number(b.dataset.turnMap)*15));
     overhead.addEventListener('click',()=>{flat=!flat;turn=0;view();animate(false)});
+    if(flag.closest('[data-approach]')&&flag.getAttribute('href')==='#meeting'){
+      flag.addEventListener('click',approach);
+      const cancel=event=>{
+        if(travel?.meeting&&(!event.key||event.key==='Escape'))finish();
+      };
+      window.addEventListener('keydown',cancel);
+      window.addEventListener('wheel',cancel,{passive:true});
+      window.addEventListener('touchmove',cancel,{passive:true});
+      window.addEventListener('hashchange',()=>{if(docked&&location.hash!==flag.hash)finish()});
+    }
     model.addEventListener('pointerdown',startGrip);
     model.addEventListener('pointermove',drag);
     for(const k of ['pointerup','pointercancel','lostpointercapture','pointerleave'])model.addEventListener(k,release);
@@ -596,7 +633,7 @@
         if(visible&&first&&item.intersectionRatio>=.24){
           first=false;
           animate(true,true);
-        }else if(!visible&&travel)finish();
+        }else if(!visible&&(travel||docked))finish();
       },{threshold:[0,.24]}).observe(root);
     }else{visible=true;animate(true,true)}
   }
